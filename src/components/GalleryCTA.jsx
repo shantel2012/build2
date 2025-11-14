@@ -1,14 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import banner from '../assets/kly.jpg';
 
 const GalleryCTA = () => {
   return (
-    <section className="py-20 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1487483411353-ab1505c10a3b?q=80&w=2070&auto=format&fit=crop')" }}>
-      <div className="container mx-auto px-4 text-center text-white">
-        <h2 className="text-4xl font-bold mb-4">See Our Gallery With Our Project</h2>
+    <section className="px-4 md:px-20">
+      <div className="relative rounded-[28px] overflow-hidden">
+        <img src={banner} alt="gallery banner" className="w-full h-64 md:h-72 lg:h-80 object-cover" />
+        <div className="absolute inset-0 bg-black/30"></div>
+        <div className="absolute inset-0 flex items-center justify-center px-4">
+          <div className="border-[3px] border-sky-400 rounded-md px-6 py-3">
+            <h2 className="text-white text-4xl md:text-6xl font-extrabold text-center leading-tight">
+              See Our Gallery  With Our
+              <br className="hidden md:block" />
+              Project
+            </h2>
+          </div>
+        </div>
         <Link
           to="/gallery"
-          className="inline-block bg-blue-500 text-white px-8 py-3 rounded-md hover:bg-blue-600 font-semibold transition-colors"
+          className="absolute bottom-3 right-3 bg-sky-500 text-white text-sm px-4 py-1.5 rounded-md hover:bg-sky-600"
           aria-label="Go to Gallery"
         >
           Gallery

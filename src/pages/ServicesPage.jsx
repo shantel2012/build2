@@ -3,9 +3,10 @@ import React from 'react';
 import ServicesHero from '../components/ServicesHero';
 import SearchBar from '../components/SearchBar';
 import Button from '../components/Button';
-import TopProfessionals from '../components/TopProfessionals';
+import Professionals from '../components/Professionals';
 import OtherProviders from '../components/OtherProviders';
 import GalleryCTA from '../components/GalleryCTA';
+
 
 const ServicesPage = () => {
   return (
@@ -26,8 +27,10 @@ const ServicesPage = () => {
 
       {/* Top Professionals */}
       <div className="mt-10 px-4 md:px-20">
-        <TopProfessionals />
+        <Professionals />
       </div>
+
+      
 
       {/* Other Providers */}
       <div className="mt-10 px-4 md:px-20">

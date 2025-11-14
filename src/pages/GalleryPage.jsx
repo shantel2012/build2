@@ -7,6 +7,7 @@ import sway from '../assets/sway.jpg';
 import say from '../assets/say.jpg';
 import fly from '../assets/fly.jpg';
 import elect from '../assets/elect.jpg';
+import gallery from '../assets/gallery.jpg';
 
 export default function GalleryPage() {
   const IMAGES = [
@@ -49,16 +50,24 @@ export default function GalleryPage() {
     <div className="w-full">
       {/* Hero Section */}
       <section
-        className="relative h-[50vh] md:h-[60vh] flex items-center justify-center bg-cover bg-center"
-        style={{ backgroundImage: `url(${mhf})` }} // Replace with your hero image
+        className="relative h-[80vh] md:h-[90vh] flex items-center justify-center bg-cover bg-center md:bg-top animate-fade-in"
+        style={{ backgroundImage: `url(${gallery})` }} // ✅ Hero uses gallery image
       >
-        <div className="absolute inset-0 bg-black/50"></div>
-        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-          <h2 className="text-base md:text-lg font-light">Welcome to Buildlinks</h2>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mt-2">OUR GALLERY</h1>
-          <p className="text-lg md:text-xl mt-4 leading-relaxed">
+        {/* Dark overlay for text visibility */}
+        <div className="absolute inset-0 bg-black/60"></div>
+
+        {/* Text Content */}
+        <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
+          <h2 className="text-base md:text-lg font-light tracking-wide">
+            Welcome to Buildlinks
+          </h2>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mt-3 leading-tight">
+            OUR GALLERY
+          </h1>
+          <p className="text-lg md:text-xl mt-6 leading-relaxed max-w-3xl mx-auto">
             Certified builders, plumbers, and electricians across Zimbabwe —{" "}
-            <span className="text-blue-400 font-semibold">compare, connect</span>, and hire with confidence.
+            <span className="text-blue-400 font-semibold">compare, connect</span>, 
+            and hire with confidence.
           </p>
         </div>
       </section>
@@ -82,7 +91,7 @@ export default function GalleryPage() {
           ))}
         </div>
 
-        {/* Grid */}
+        {/* Image Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 max-w-7xl mx-auto">
           {filtered.map((img, idx) => (
             <button
@@ -120,6 +129,7 @@ export default function GalleryPage() {
               alt={filtered[lightboxIndex].alt}
               className="w-full max-h-[85vh] md:max-h-[80vh] object-contain rounded-lg shadow-2xl"
             />
+
             {/* Controls */}
             <button
               onClick={closeLightbox}
@@ -142,7 +152,8 @@ export default function GalleryPage() {
             >
               ›
             </button>
-            {/* Image counter */}
+
+            {/* Image Counter */}
             <div className="absolute bottom-2 md:bottom-3 left-1/2 -translate-x-1/2 text-white bg-black/50 backdrop-blur rounded-full px-3 py-1 text-sm">
               {lightboxIndex + 1} / {filtered.length}
             </div>

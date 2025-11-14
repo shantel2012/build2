@@ -178,11 +178,45 @@
   }
 
   .mission-cards {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1rem;
   }
 
+  /* Ensure the whole section can grow on mobile */
+  .mission-section {
+    height: auto;
+  }
+
+  /* Let the image scale and remove desktop offset */
+  .mission-image img {
+    margin-left: 0;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* Cards should span most of the viewport width and grow by content */
   .mission-card {
-    width: 40%;
+    width: calc(50% - 1rem);
+    height: auto;
+  }
+
+  /* Tighter gutters for stats row on small screens */
+  .stats-row {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-title {
+    font-size: 1.5rem;
+    margin-left: 1rem;
+  }
+  /* Keep cards side by side even on small phones */
+  .mission-card {
+    width: 50%;
   }
 }

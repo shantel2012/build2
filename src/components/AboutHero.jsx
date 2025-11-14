@@ -1,64 +1,43 @@
-// import React from 'react';
-// import AboutHeroImage from '../assets/about-us-hero.png';
+import React from "react";
+import workerImg from "../assets/hero-image.png"; // 🧱 change this to your actual image path
 
-// const AboutHero = () => {
-//   return (
-//     <section className="bg-white pt-20 pb-10">
-//       <div className="container mx-auto px-4 flex flex-col md:flex-row items-center">
-//         <div className="md:w-1/2 text-left">
-//           <h2 className="text-sm font-bold text-blue-500 uppercase mb-2">Welcome to Buildlinks</h2>
-//           <h1 className="text-5xl font-bold mb-4">About Us</h1>
-//           <h3 className="text-2xl font-semibold text-gray-700 mb-4">Where Our links</h3>
-//           <p className="text-gray-600 mb-8 max-w-lg">
-//             Certified builders, plumbers, and electricians across Zimbabwe — compare, connect, and hire with confidence.
-//           </p>
-//           <button className="bg-blue-500 text-white px-8 py-3 rounded-md hover:bg-blue-600 font-semibold">
-//             Learn More
-//           </button>
-//         </div>
-//         <div className="md:w-1/2 mt-8 md:mt-0">
-//           <img src={AboutHeroImage} alt="Worker" className="w-full h-auto" />
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default AboutHero;
-
-
-import React from 'react';
-import AboutHeroImage from '../assets/hero-image.png';
-
-const AboutHero = () => {
+const AboutUs = () => {
   return (
-    <section className="relative bg-white min-h-[80vh] md:min-h-[90vh] flex items-center pt-20 md:pt-24">
-      <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between w-full h-full">
+    <section className="bg-white text-gray-900 py-16 px-6 md:px-12 lg:px-24 font-[Satoshi] overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
         
-        {/* Left Text Section */}
-        <div className="md:w-1/2 text-left space-y-3 md:space-y-4">
-          <h2 className="text-xs md:text-sm font-bold text-blue-500 uppercase">Welcome to Buildlinks</h2>
-          <h1 className="text-3xl md:text-5xl font-bold">About Us</h1>
-          <h3 className="text-lg md:text-2xl font-semibold text-gray-700">Where Our Links</h3>
-          <p className="text-gray-600 max-w-md text-sm md:text-base">
-            Certified builders, plumbers, and electricians across Zimbabwe — compare, connect, and hire with confidence.
+        {/* Left Text */}
+        <div className="space-y-5 z-10">
+          <p className="text-sm text-blue-500 font-medium">
+            Welcome to Buildlinks
           </p>
-          <button className="bg-blue-500 text-white px-6 md:px-8 py-2 md:py-3 rounded-md hover:bg-blue-600 font-semibold transition">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+            About <span className="text-blue-600">Us</span>
+          </h2>
+          <h3 className="text-2xl font-semibold text-blue-700">
+            Where <span className="text-gray-900">Our links</span>
+          </h3>
+          <p className="text-gray-600 leading-relaxed max-w-md">
+            Certified builders, plumbers, and electricians across Zimbabwe — 
+            compare, connect, and hire with confidence.
+          </p>
+          <button className="bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-2 rounded-md transition">
             Learn More
           </button>
         </div>
 
-        {/* Right Image Section */}
-        <div className="md:w-1/2 mt-10 md:mt-0 flex justify-center">
+        {/* Right Image */}
+        <div className="relative flex justify-center lg:justify-end">
           <img
-            src={AboutHeroImage}
-            alt="Worker"
-            className="w-full max-w-md md:max-w-xl h-auto object-contain"
+            src={workerImg}
+            alt="Builder"
+            className="w-[320px] md:w-[420px] lg:w-[460px] object-contain z-0 select-none drop-shadow-lg"
           />
+          <div className="absolute top-10 right-0 w-[300px] h-[300px] bg-blue-100 rounded-full blur-3xl opacity-40 -z-10"></div>
         </div>
       </div>
     </section>
   );
 };
 
-export default AboutHero;
+export default AboutUs;
